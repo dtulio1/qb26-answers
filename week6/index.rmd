@@ -114,17 +114,17 @@ Now apply the `plotPCA()` function to your VST-normalized data. Perform this ste
 # PCA plot with sex to specify color
 plotPCA(vsd, intgroup = "SEX") +
   ggtitle("PCA plot of VCA counts, colored by sex")
-ggsave("ex1_a.png")
+ggsave("ex1_a.png", width = 10, height = 7)
 
 # PCA plot with age to specify color
 plotPCA(vsd, intgroup = "AGE") +
   ggtitle("PCA plot of VCA counts, colored by age")
-ggsave("ex1_b.png")
+ggsave("ex1_b.png", width = 10, height = 7)
 
 # PCA plot with death type to specify color
 plotPCA(vsd, intgroup = "DTHHRDY") +
   ggtitle("PCA plot of VCA counts, colored by DTHHRDY")
-ggsave("ex1_c.png")
+ggsave("ex1_c.png", width = 10, height = 7)
 ```
 
 1.  What proportion of variance in the gene expression data is explained by each of the first two principal components?
@@ -288,14 +288,12 @@ death_res <- results(dds, name = "DTHHRDY_ventilator_case_vs_fast_death_of_natur
 death_res %>%
   filter(padj < 0.1) %>%
   nrow()
-# join to gene_locations for fun 
-death_res <- left_join(death_res, gene_locations, by = "GENE_NAME") %>%
-  arrange(padj)
+
 ```
 
 1.  How many genes are differentially expressed according to death classification at a 10% FDR?
 
-    *Your answer: There are 16857 deferentially expressed genes according to death classification at a 10% FDR.*
+    *Your answer: There are 16069 deferentially expressed genes according to death classification at a 10% FDR.*
 
 #### **Step 2.5 — Estimating a false positive rate under the null hypothesis**
 
@@ -350,11 +348,11 @@ ggplot( data = sex_res, aes(x= log2FoldChange, y = -log10(padj))) +
   geom_point(data = sex_res %>% filter(padj < 0.1, abs(log2FoldChange) >1),
              color = "red") +
   labs(title = "Sex-differential expression in whole blood",
-       x = "log2FoldChange (male vs female",
-       y = "-log10(adjusted p-value")
+       x = "log2FoldChange (male vs female)",
+       y = "-log10(adjusted p-value)") 
 
 # save the plot
-ggsave("ex3_volcano.png")
+ggsave("ex3_volcano.png", width = 10, height = 7)
 
 ```
 
